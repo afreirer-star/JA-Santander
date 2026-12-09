@@ -369,7 +369,7 @@ footer .n { font-family: var(--script); font-size: 2.6rem; color: var(--pen); li
    code: código que pondrás en la invitación física ('' = sin código).
    guests: 'clave-del-enlace': 'Nombre que verá el invitado'.
    Enlace de cada invitado:  https://…/?para=clave-del-enlace            */
-window.BODA={code:'',guests:{'bey':'Bey','miguelorto':'Miguelorto','carli':'Carli','lucia-adri':'Lucía & Adri','papa-mama':'Papá & Mamá','papa-lourdes':'Papá & Lourdes','bubo':'Bubo','sari-arturo':'Sari & Arturo','angy-mario':'Angy & Mario','ali-luis':'Ali & Luis'}};
+window.BODA={code:'',guests:{'bey':'Bey','miguelorto':'Miguelorto','carli':'Carli','lucia-adri':'Lucía & Adri','papa-mama':'Papá & Mamá','papa-lourdes':'Papá & Lourdes','bubo':'Bubo','sari-arturo':'Sari & Arturo','angy-mario':'Angy & Mario','ali-luis':'Ali & Luis','juli':'Juli','jesus-reyes':'Jesús & Reyes','silvilleta-jose-luis':'Silvilleta & Jose Luís','elvira':'Elvira','esterilla-de-yoga':'Esterilla de Yoga','rocheescake-javi':'Rocheescake & Javi','cris-miguel':'Cris & Miguel'}};
 (function(){var on=true,gate=false;try{
   var seen=localStorage.getItem('boda-intro-v4');
   gate=!!window.BODA.code&&localStorage.getItem('boda-ok')!=='1';
@@ -928,7 +928,7 @@ if(y>last+6&&y>80)b.classList.add('hide');else if(y<last-6||y<=80)b.classList.re
     function nk(x){ return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,''); }
     var k=nk(new URLSearchParams(location.search).get('para')), n=null;
     for(var g in (B.guests||{})){ if(nk(g)===k){ n=B.guests[g]; break; } }
-    if(n){ var f=document.getElementById('for'); f.textContent=n; if(n.length>11) f.style.fontSize='calc(var(--ew) * .07)'; f.hidden=false;
+    if(n){ var f=document.getElementById('for'); f.textContent=n; if(n.length>18) f.style.fontSize='calc(var(--ew) * .056)'; else if(n.length>11) f.style.fontSize='calc(var(--ew) * .07)'; f.hidden=false;
       var inp=document.getElementById('f-name'); if(inp&&!inp.value) inp.value=n; }
   }catch(e){} })();
   // Código de acceso
