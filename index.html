@@ -55,7 +55,7 @@ a { color: var(--pen); }
 .hl { background: linear-gradient(transparent 55%, var(--marker) 55%, var(--marker) 92%, transparent 92%); padding: 0 3px; }
 .emb { width: 36px; height: 30px; margin-block: 6px 8px; fill: none; stroke: var(--pen); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
 .iban { display: grid; gap: 6px; justify-items: center; text-align: center; border: 1px solid var(--pen-faint); border-radius: 6px; background: #fdfbf7; padding: 32px 16px; }
-.iban .num { font-size: clamp(1.25rem, 5.6vw, 1.9rem); letter-spacing: .06em; color: var(--pen); font-variant-numeric: lining-nums tabular-nums; word-break: break-word; }
+.iban .num { font-size: clamp(1.25rem, 5.6vw, 1.9rem); letter-spacing: .06em; color: var(--pen); font-variant-numeric: lining-nums tabular-nums; word-break: normal; text-wrap: balance; }
 .iban .tit { color: var(--muted); }
 .iban .btn { margin-top: 14px; }
 .car { display: block; width: min(360px, 94%); height: auto; margin: 20px auto 0; color: var(--pen); }
@@ -627,7 +627,7 @@ window.BODA={code:'',guests:{}};
     </div>
     <div class="iban">
       <span class="label">Titulares: Ana Freire Ramallal o Juan Manuel Piña Sierra</span>
-      <p class="num" id="iban"><span class="pend">Se añadirá información</span></p>
+      <p class="num" id="iban">ES68 1465 0100 9717 6403 3043</p>
       <button class="btn" type="button" id="copy-iban">Copiar número de cuenta</button>
       <p class="hint" id="iban-note" hidden></p>
     </div>
