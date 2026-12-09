@@ -310,7 +310,7 @@ footer .n { font-family: var(--script); font-size: 2.6rem; color: var(--pen); li
 .ib .seal.pop { transform: scale(1.35); opacity: 0; animation: none; }
 @keyframes i-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
 .intro:not(.ready) .ib, .intro:not(.ready) .hint { visibility: hidden; }
-.ib .flap .fo .for { position: absolute; left: 0; right: 0; top: 42%; transform: translateY(-50%); margin: 0; text-align: center; font-family: var(--script); font-size: calc(var(--ew) * .092); line-height: 1.1; color: var(--pen); padding: 0 10%; white-space: nowrap; opacity: 0; animation: i-fade 1.6s ease .6s forwards; transition: opacity .6s; }
+.ib .flap .fo .for { position: absolute; left: 0; right: 0; top: 25%; margin: 0; text-align: center; font-family: var(--script); font-size: calc(var(--ew) * .092); line-height: 1.1; color: var(--pen); padding: 0 10%; white-space: nowrap; opacity: 0; animation: i-fade 1.6s ease .6s forwards; transition: opacity .6s; }
 .ib .flap .fo .for[hidden] { display: none; }
 .ib .flap .fo .for.x { opacity: 0 !important; animation: none; }
 .intro .gate { position: absolute; left: 0; right: 0; top: calc(50% + var(--ew) * .7277 * .4 + 14px); display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0 24px; text-align: center; }
@@ -925,7 +925,9 @@ if(y>last+6&&y>80)b.classList.add('hide');else if(y<last-6||y<=80)b.classList.re
   var B=window.BODA||{}, locked=!!B.gate;
   // Saludo personalizado: ?para=clave
   (function(){ try{
-    var k=(new URLSearchParams(location.search).get('para')||'').toLowerCase(), n=B.guests&&B.guests[k];
+    function nk(x){ return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,''); }
+    var k=nk(new URLSearchParams(location.search).get('para')), n=null;
+    for(var g in (B.guests||{})){ if(nk(g)===k){ n=B.guests[g]; break; } }
     if(n){ var f=document.getElementById('for'); f.textContent=n; if(n.length>11) f.style.fontSize='calc(var(--ew) * .07)'; f.hidden=false;
       var inp=document.getElementById('f-name'); if(inp&&!inp.value) inp.value=n; }
   }catch(e){} })();
