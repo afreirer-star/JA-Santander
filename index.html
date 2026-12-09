@@ -310,9 +310,9 @@ footer .n { font-family: var(--script); font-size: 2.6rem; color: var(--pen); li
 .ib .seal.pop { transform: scale(1.35); opacity: 0; animation: none; }
 @keyframes i-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
 .intro:not(.ready) .ib, .intro:not(.ready) .hint { visibility: hidden; }
-.intro .for { position: absolute; left: 0; right: 0; bottom: calc(50% + var(--ew) * .7277 * .6 + 22px); margin: 0; text-align: center; font-family: var(--script); font-size: clamp(2rem, 9vw, 2.8rem); line-height: 1.1; color: var(--pen); padding: 0 20px; opacity: 0; animation: i-fade 1.6s ease .6s forwards; transition: opacity .6s; }
-.intro .for[hidden] { display: none; }
-.intro .for.x { opacity: 0 !important; animation: none; }
+.ib .flap .fo .for { position: absolute; left: 0; right: 0; top: 30%; margin: 0; text-align: center; font-family: var(--script); font-size: calc(var(--ew) * .072); line-height: 1.1; color: var(--pen); padding: 0 10%; white-space: nowrap; opacity: 0; animation: i-fade 1.6s ease .6s forwards; transition: opacity .6s; }
+.ib .flap .fo .for[hidden] { display: none; }
+.ib .flap .fo .for.x { opacity: 0 !important; animation: none; }
 .intro .gate { position: absolute; left: 0; right: 0; top: calc(50% + var(--ew) * .7277 * .4 + 14px); display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0 24px; text-align: center; }
 .intro .gate[hidden] { display: none; }
 .intro .gate { border: 0; background: none; box-shadow: none; margin: 0; max-width: none; }
@@ -398,10 +398,9 @@ window.BODA={code:'',guests:{'bey':'Bey','miguelorto':'Miguelorto','carli':'Carl
     </div>
     <div class="front"></div>
     <svg class="fsh" id="fsh" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="2,0 98,0 98,15 48,100 14,16" fill="#3a3220" opacity=".30" filter="url(#blur6)" transform="translate(0,2)"/></svg>
-    <div class="flap" id="flap"><div class="fo"></div><div class="fi" id="fi"><img class="liner" src="img/liner_top.png" alt=""></div></div>
+    <div class="flap" id="flap"><div class="fo"><p class="for" id="for" hidden></p></div><div class="fi" id="fi"><img class="liner" src="img/liner_top.png" alt=""></div></div>
     <button class="seal" id="seal" type="button" aria-label="Abrir la invitación"><img src="img/lacre.png" alt=""></button>
   </div>
-  <p class="for" id="for" hidden></p>
   <p class="hint" id="hint">Hola, tengo que contarte una cosa...<br>¡Abre el sobre!</p>
   <form class="gate" id="gate" hidden autocomplete="off">
     <label for="gate-in">Escribe el código de tu invitación</label>
@@ -927,7 +926,7 @@ if(y>last+6&&y>80)b.classList.add('hide');else if(y<last-6||y<=80)b.classList.re
   // Saludo personalizado: ?para=clave
   (function(){ try{
     var k=(new URLSearchParams(location.search).get('para')||'').toLowerCase(), n=B.guests&&B.guests[k];
-    if(n){ var f=document.getElementById('for'); f.textContent='Para '+n; f.hidden=false;
+    if(n){ var f=document.getElementById('for'); f.textContent=n; f.hidden=false;
       var inp=document.getElementById('f-name'); if(inp&&!inp.value) inp.value=n; }
   }catch(e){} })();
   // Código de acceso
