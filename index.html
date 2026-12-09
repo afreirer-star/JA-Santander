@@ -1,5 +1,17 @@
 <!doctype html><html><head><meta charset=utf8><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%229%22%20fill%3D%22%23f8f5ef%22/%3E%3Cg%20transform%3D%22translate%280%2C4.5%29%22%20fill%3D%22none%22%20stroke%3D%22%23233a9e%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2017Q3%2011%208%209Q8%204%2014%204.5Q17%201.5%2020%202.5Q23%201.5%2026%204.5Q32%204%2032%209Q37%2011%2035%2017L20%2031Z%22/%3E%3Cpath%20d%3D%22M20%2031L8%209M20%2031L14%204.5M20%2031L20%202.5M20%2031L26%204.5M20%2031L32%209M20%2031L12%2017M20%2031L28%2017%22/%3E%3C/g%3E%3C/svg%3E"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Boda de Ana y Juanma</title>
+<meta name="description" content="Ana y Juanma se casan el 3 de julio de 2027 en Santander. Abre el sobre.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Ana y Juanma se casan">
+<meta property="og:description" content="Hola, tengo que contarte una cosa... ¡Abre el sobre!">
+<meta property="og:url" content="https://ja3julio.com/">
+<meta property="og:image" content="https://ja3julio.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex,nofollow">
+
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,8 +67,10 @@ a { color: var(--pen); }
 .hl { background: linear-gradient(transparent 55%, var(--marker) 55%, var(--marker) 92%, transparent 92%); padding: 0 3px; }
 .emb { width: 36px; height: 30px; margin-block: 6px 8px; fill: none; stroke: var(--pen); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
 .iban { display: grid; gap: 6px; justify-items: center; text-align: center; border: 1px solid var(--pen-faint); border-radius: 6px; background: #fdfbf7; padding: 32px 16px; }
-.iban .num { font-size: clamp(1.25rem, 5.6vw, 1.9rem); letter-spacing: .06em; color: var(--pen); font-variant-numeric: lining-nums tabular-nums; word-break: normal; text-wrap: balance; }
+.iban .num { font-size: clamp(.95rem, 4.3vw, 1.4rem); letter-spacing: .04em; white-space: nowrap; color: var(--pen); font-variant-numeric: lining-nums tabular-nums; word-break: normal; }
 .iban .tit { color: var(--muted); }
+.iban .up { text-transform: uppercase; font-variant: normal; font-size: .85em; }
+.iban .names { font-size: 1.05rem; line-height: 1.5; color: var(--muted); font-variant: normal; text-transform: none; letter-spacing: 0; }
 .iban .btn { margin-top: 14px; }
 .car { display: block; width: min(360px, 94%); height: auto; margin: 20px auto 0; color: var(--pen); }
 .rule { width: 48px; height: 1px; background: var(--pen); opacity: .55; }
@@ -626,8 +640,9 @@ window.BODA={code:'',guests:{}};
       <p class="lead">Lo más importante es que estéis con nosotros. Si queréis hacernos un regalo, este es nuestro número de cuenta.</p>
     </div>
     <div class="iban">
-      <span class="label">Titulares: Ana Freire Ramallal o Juan Manuel Piña Sierra</span>
-      <p class="num" id="iban">ES68 1465 0100 9717 6403 3043</p>
+      <span class="label"><span class="up">Titulares:</span></span>
+      <span class="names">Ana Freire Ramallal<br>Juan Manuel Piña Sierra</span>
+      <p class="num" id="iban" data-full="ES68 1465 0100 9717 6403 3043" aria-label="Número de cuenta oculto, usa el botón para copiarlo">ES68 **** **** **** **** 3043</p>
       <button class="btn" type="button" id="copy-iban">Copiar número de cuenta</button>
       <p class="hint" id="iban-note" hidden></p>
     </div>
@@ -872,12 +887,13 @@ window.BODA={code:'',guests:{}};
   document.getElementById('copy-iban').addEventListener('click', function () {
     var el = document.getElementById('iban'), note = document.getElementById('iban-note');
     function selectIt() {
+      el.textContent = el.getAttribute('data-full');
       var r = document.createRange(); r.selectNodeContents(el);
       var s = getSelection(); s.removeAllRanges(); s.addRange(r);
       note.textContent = 'Número seleccionado: cópialo con el menú del móvil.'; note.hidden = false;
     }
     try {
-      navigator.clipboard.writeText(el.textContent.trim()).then(function () {
+      navigator.clipboard.writeText(el.getAttribute('data-full')).then(function () {
         note.textContent = 'Copiado.'; note.hidden = false;
       }, selectIt);
     } catch (e) { selectIt(); }
