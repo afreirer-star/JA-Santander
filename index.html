@@ -75,7 +75,7 @@ a { color: var(--pen); }
 .iban .up { text-transform: uppercase; font-variant: normal; font-size: .85em; }
 .iban .names { font-size: 1.05rem; line-height: 1.5; color: var(--muted); font-variant: normal; text-transform: none; letter-spacing: 0; }
 .iban .btn { margin-top: 14px; }
-.aviso { border: 1px solid var(--pen-faint); border-radius: 6px; background: #fdfbf7; padding: 26px 22px; margin: 0 0 18px; text-align: center; color: var(--pen); line-height: 1.55; font-size: 1.05rem; }
+.aviso { border: 1px solid var(--pen-faint); border-radius: 6px; background: #fdfbf7; padding: 26px 22px; margin: 0 0 42px; text-align: center; color: var(--pen); line-height: 1.55; font-size: 1.05rem; }
 .mk { background: linear-gradient(transparent 55%, var(--marker) 55%, var(--marker) 92%, transparent 92%); color: inherit; padding: 0 2px; }
 .aviso .up { text-transform: uppercase; font-size: .85em; letter-spacing: .08em; display: block; margin-bottom: 8px; }
 .car { display: block; width: min(360px, 94%); height: auto; margin: 20px auto 0; color: var(--pen); }
@@ -208,6 +208,17 @@ section + section { border-top: 1px solid color-mix(in srgb, var(--pen-faint) 50
   mix-blend-mode: multiply;
 }
 h3.big { font-size: 1.6rem; margin-bottom: 10px; }
+.grp { border: 1px solid var(--pen-faint); border-radius: 6px; background: rgba(253,251,247,.45); padding: 24px 14px 8px; margin: 0 0 18px; }
+h3.ag { font-family: var(--serif); font-style: italic; font-size: 1.5rem; line-height: 1.25; text-align: center; color: var(--pen); margin: 0; }
+.ico { display: flex; justify-content: center; align-items: center; height: 40px; margin: 12px 0; }
+.stay .limo-s { grid-column: 1; width: 64px; height: auto; margin-top: 6px; }
+.ico img.limo { width: 90px; height: auto; }
+.ico svg.car { width: 84px; height: 38px; }
+.ico svg { width: 46px; height: 30px; fill: none; stroke: var(--pen); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.grps { display: grid; gap: 0; }
+.stay.mini h3 { font-size: 1.05rem; }
+.grp .stays { margin-top: 6px; }
+.subtxt { text-align: center; color: var(--muted); font-style: italic; margin: 0 0 14px; }
 .venue h3 { font-family: var(--script); font-size: 2.3rem; color: var(--pen); line-height: 1.1; }
 .venue .addr { color: var(--muted); }
 .btn {
@@ -629,12 +640,44 @@ window.BODA={code:'',guests:{'bey':'Bey','miguelorto':'Miguelorto','carli':'Carl
       Es preferible hacer una reserva con cancelación gratuita (así no os comprometéis a nada y aseguráis un buen precio en caso de que finalmente podáis venir).<br><br>
       En primavera y verano los precios en Santander se disparan.
     </div>
-    <p class="lead" style="text-align:center;margin:0 0 14px">Algunas recomendaciones cerca de los dos lugares.</p>
+    <p class="lead" style="text-align:center;margin:0 0 24px"><mark class="mk">Algunas recomendaciones cerca de los dos lugares.</mark></p>
+    <div class="grps">
+    <div class="grp">
+    <h3 class="ag">Si vais en coche y No queréis alargar la fiesta</h3>
+    <div class="ico" aria-hidden="true"><svg class="car" viewBox="0 0 82 38"><path d="M5 30V26C5 22 9 21 14 20C19 13 28 8 40 8C52 8 60 13 64 20C71 21 76 24 76 30"/><path d="M5 30H14M26 30H54M66 30H76"/><path d="M14 30A6 6 0 0 1 26 30M54 30A6 6 0 0 1 66 30"/><circle cx="20" cy="30" r="4.4"/><circle cx="20" cy="30" r="1.5"/><circle cx="60" cy="30" r="4.4"/><circle cx="60" cy="30" r="1.5"/><path d="M22 20C26 14 31 11.5 38 11.5V20Z"/><path d="M41 11.5C48 11.5 54 15 58 20H41Z"/><path d="M40 11.5V20M14 20L10 24M64 20H72"/><circle cx="73" cy="25" r="1.8"/><path d="M3 27H5M2 34H80" stroke-width=".8"/><path d="M24 24H30M44 24H50" stroke-width=".9"/></svg></div>
+    <p class="subtxt">Hay buenas opciones en pueblos como Solares, Hoznayo o los pueblos que estén cerca del Cenador de Amós.</p>
     <div class="stays">
-      <div class="stay"><h3>Para grupos</h3><span>Recomendamos Airbnb</span><a class="btn" href="https://www.airbnb.es/" target="_blank" rel="noopener">Airbnb</a></div>
-      <div class="stay"><h3>Para familias o grupos que vayan a moverse en coche</h3><span>Junto al Cenador de Amós · Apartamentos Jardines de Villaverde</span><a class="btn" href="https://jardinesvillaverde.com/" target="_blank" rel="noopener">Apartamentos Villaverde</a></div>
-      <div class="stay"><h3>Hotel</h3><span>Cerca de la ceremonia y donde os dejará el autobús</span><a class="btn" href="https://www.vinccipuertochico.com/es/" target="_blank" rel="noopener">Hotel Vincci Puerto Chico</a></div>
+      <div class="stay"><h3>Villaverde</h3><span>Junto al Cenador de Amós<br>Apartamentos Jardines de Villaverde</span><a class="btn" href="https://jardinesvillaverde.com/" target="_blank" rel="noopener">Apartamentos Villaverde</a></div>
+      <div class="stay"><h3>Solares</h3><span>Villa Pasiega</span><a class="btn" href="https://www.booking.com/hotel/es/villa-pasiega.es.html?checkin=2027-07-02&amp;checkout=2027-07-04&amp;group_adults=2&amp;no_rooms=1" target="_blank" rel="noopener">Villa Pasiega</a></div>
+    </div>
+
+    </div>
+    <div class="grp">
+    <h3 class="ag">Para los que quieran alargar la fiesta y vayan en autobús</h3>
+    <div class="ico" aria-hidden="true"><svg viewBox="0 0 46 30"><path d="M10 27L17 9l12 12z"/><path d="M13 20l9 3M15.5 14.5l8 3"/><path d="M24 7c1-3 3-3 4-5M30 13c3-1 5 0 7-2M28 5l1 1.5M35 17l2 .5M22 3l.5 2"/><circle cx="36" cy="6" r="1"/><circle cx="40" cy="20" r="1"/></svg></div>
+    <p class="subtxt">Os recomendamos Santander ya que el autobús<br>saldrá y os dejará en la ciudad.</p>
+    <div class="stays">
+      <div class="stay mini"><h3>Hotel Vincci</h3><span>Cerca de la ceremonia y donde os dejará el autobús</span><a class="btn" href="https://www.vinccipuertochico.com/es/" target="_blank" rel="noopener">Ver Hotel</a></div>
+      <div class="stay mini"><h3>Bahía Hotel</h3><span>Cerca de la ceremonia y donde os dejará el autobús</span><a class="btn" href="https://www.booking.com/hotel/es/bahia.es.html?checkin=2027-07-02&amp;checkout=2027-07-04&amp;group_adults=2&amp;no_rooms=1" target="_blank" rel="noopener">Ver Hotel</a></div>
+      <div class="stay mini"><h3>Hotel Santemar</h3><span>Cerca de la ceremonia y donde os dejará el autobús</span><a class="btn" href="https://www.booking.com/hotel/es/santemar.es.html?checkin=2027-07-02&amp;checkout=2027-07-04&amp;group_adults=2&amp;no_rooms=1" target="_blank" rel="noopener">Ver Hotel</a></div>
+      <div class="stay mini"><h3>Hotel Citrea Santander</h3><a class="btn" href="https://www.booking.com/hotel/es/citrea-santander.es.html?checkin=2027-07-02&amp;checkout=2027-07-04&amp;group_adults=2&amp;no_rooms=1" target="_blank" rel="noopener">Ver Hotel</a></div>
+      <div class="stay mini"><h3>Hotel Chiqui</h3><span>Cerca de la ceremonia y donde os dejará el autobús</span><a class="btn" href="https://www.booking.com/hotel/es/chiqui.es.html?checkin=2027-07-02&amp;checkout=2027-07-04&amp;group_adults=2&amp;no_rooms=1" target="_blank" rel="noopener">Ver Hotel</a></div>
+      <div class="stay mini"><h3>Gran Hotel Sardinero</h3><span>Cerca de la ceremonia y donde os dejará el autobús</span><a class="btn" href="https://www.hotelsardinero.es/" target="_blank" rel="noopener">Ver Hotel</a></div>
+      <div class="stay mini"><h3>Hotel Soho Boutique Palacio de Pombo</h3><a class="btn" href="https://www.booking.com/hotel/es/soho-boutique-palacio-pombo.es.html?checkin=2027-07-02&amp;checkout=2027-07-04&amp;group_adults=2&amp;no_rooms=1" target="_blank" rel="noopener">Ver Hotel</a></div>
+      <div class="stay mini"><h3>Center Suite Acebedos</h3><a class="btn" href="https://www.booking.com/hotel/es/center-suite-acebedos.es.html?checkin=2027-07-02&amp;checkout=2027-07-04&amp;group_adults=2&amp;no_rooms=1" target="_blank" rel="noopener">Ver Hotel</a></div>
+      <div class="stay mini"><h3>Ibis Styles Santander</h3><a class="btn" href="https://all.accor.com/hotel/C3X5/index.es.shtml" target="_blank" rel="noopener">Ver Hotel</a></div>
+      <div class="stay mini"><h3>Urban Suite Santander</h3><a class="btn" href="https://www.booking.com/hotel/es/urban-suites-santander.es.html?checkin=2027-07-02&amp;checkout=2027-07-04&amp;group_adults=2&amp;no_rooms=1" target="_blank" rel="noopener">Ver Hotel</a></div>
+      <div class="stay mini"><h3>Dorma Coliseum</h3><a class="btn" href="https://www.booking.com/hotel/es/coliseumsantander.es.html?checkin=2027-07-02&amp;checkout=2027-07-04&amp;group_adults=2&amp;no_rooms=1" target="_blank" rel="noopener">Ver Hotel</a></div>
+    </div>
+
+    </div>
+    <div class="grp">
+    <h3 class="ag">Para grupos</h3>
+    <div class="ico" aria-hidden="true"><svg viewBox="0 0 46 30"><circle cx="23" cy="8" r="4.6"/><path d="M13 28C13 14.5 33 14.5 33 28"/><circle cx="10" cy="12" r="3.2"/><path d="M2.5 27C2.5 20 6 18.5 10 18.5C11.5 18.5 12.5 18.8 13.2 19.2"/><circle cx="36" cy="12" r="3.2"/><path d="M43.5 27C43.5 20 40 18.5 36 18.5C34.5 18.5 33.5 18.8 32.8 19.2"/><path d="M2 28H44" stroke-width=".8"/></svg></div>
+    <div class="stays">
+      <div class="stay"><h3>Airbnb</h3><span>Recomendamos Airbnb</span><a class="btn" href="https://www.airbnb.es/" target="_blank" rel="noopener">Airbnb</a></div>
       <div class="stay"><h3>Más alojamientos</h3><em class="pend wrap"><span class="in">Se irá añadiendo información</span></em></div>
+    </div>
     </div>
   </div>
 </section>
@@ -664,6 +707,7 @@ window.BODA={code:'',guests:{'bey':'Bey','miguelorto':'Miguelorto','carli':'Carl
       <p class="num" id="iban" data-full="ES68 1465 0100 9717 6403 3043" aria-label="Número de cuenta oculto, usa el botón para copiarlo">ES68 **** **** **** **** 3043</p>
       <button class="btn" type="button" id="copy-iban">Copiar número de cuenta</button>
       <p class="hint" id="iban-note" hidden></p>
+    </div>
     </div>
   </div>
 </section>
