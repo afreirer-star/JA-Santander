@@ -388,7 +388,7 @@ footer .n { font-family: var(--script); font-size: 2.6rem; color: var(--pen); li
    code: código que pondrás en la invitación física ('' = sin código).
    guests: 'clave-del-enlace': 'Nombre que verá el invitado'.
    Enlace de cada invitado:  https://…/?para=clave-del-enlace            */
-window.BODA={code:'',guests:{'bey':'Bey','miguelorto':'Miguelorto','carli':'Carli','lucia-adri':'Lucía & Adri','papa-mama':'Papá & Mamá','papa-lourdes':'Papá & Lourdes','bubo':'Bubo','sari-arturo':'Sari & Arturo','angy-mario':'Angy & Mario','ali-luis':'Ali & Luis','juli':'Juli','jesus-reyes':'Jesús & Reyes','silvilleta-jose-luis':'Silvilleta & Jose Luís','elvira':'Elvira','esterilla-de-yoga':'Esterilla de Yoga','rocheescake-javi':'Rocheescake & Javi','cris-miguel':'Cris & Miguel','alessandra-raul':'Alessandra & Raúl','lidia-oscar':'Lidia & Oscar','pedrilo-alejandra':'Pedrilo & Alejandra','mama':'Mamá','laura-alfonso':'Laura & Alfonso','celina-miguel':'Celina & Miguel','marta-quique':'Marta & Quique','cristina':'Cristina','diego-ana':'Diego & Ana','samuel-carla':'Samuel & Carla','laura-javi':'Laura & Javi','irene-damian':'Irene & Damian','carlos-leli':'Carlos & Leli','cristina-enrique':'Cristina & Enrique','maribel-luki':'Maribel & Luki','quique-maria-jose':'Quique & Maria José','mari-jose-angel':'Mari & Jose Angel','juan-begona':'Juan & Begoña','cris-curro':'Cris & Curro','bego-alvaro':'Bego & Álvaro'}};
+window.BODA={code:'',guests:{'bey':'Bey','miguelorto':'Miguelorto','carli':'Carli','lucia-adri':'Lucía & Adri','papa-mama':'Papá & Mamá','papa-lourdes':'Papá & Lourdes','bubo':'Bubo','sari-arturo':'Sari & Arturo','angy-mario':'Angy & Mario','ali-luis':'Ali & Luis','juli':'Juli','jesus-reyes':'Jesús & Reyes','silvilleta-jose-luis':'Silvilleta & Jose Luís','elvira':'Elvira','esterilla-de-yoga':'Esterilla de Yoga','rocheescake-javi':'Rocheescake & Javi','cris-miguel':'Cris & Miguel','alessandra-raul':'Alessandra & Raúl','lidia-oscar':'Lidia & Oscar','pedrilo-alejandra':'Pedrilo & Alejandra','mama':'Mamá','laura-alfonso':'Laura & Alfonso','celina-miguel':'Celina & Miguel','marta-quique':'Marta & Quique','cristina':'Cristina','diego-ana':'Diego & Ana','samuel-carla':'Samuel & Carla','laura-javi':'Laura & Javi','irene-damian':'Irene & Damian','carlos-leli':'Carlos & Leli','cristina-enrique':'Cristina & Enrique','maribel-luki':'Maribel & Luki','quique-maria-jose':'Quique & Maria José','mari-jose-angel':'Mari & Jose Angel','javi':'Javi','quique-rocio':'Quique & Rocío','juan-begona':'Juan & Begoña','cris-curro':'Cris & Curro','bego-alvaro':'Bego & Álvaro','adela':'Adela'}};
 (function(){var on=true,gate=false;try{
   var seen=localStorage.getItem('boda-intro-v4');
   gate=!!window.BODA.code&&localStorage.getItem('boda-ok')!=='1';
@@ -850,7 +850,7 @@ window.BODA={code:'',guests:{'bey':'Bey','miguelorto':'Miguelorto','carli':'Carl
     Array.prototype.forEach.call(ifYes.querySelectorAll('input, select'), function (el) { el.disabled = no; });
   }
   function pick(n) { var r = form.querySelector('input[name="' + n + '"]:checked'); return r ? r.value : ''; }
-  function syncComp() { document.getElementById('comp-row').hidden = pick('comp') !== 'Sí'; document.getElementById('kids-row').hidden = pick('kids') !== 'Sí'; document.getElementById('fish-row').hidden = pick('veg') !== 'Sí'; }
+  function syncComp() { document.getElementById('comp-row').hidden = (pick('comp') !== 'Sí' && pick('comp') !== 'Solo uno'); document.getElementById('kids-row').hidden = pick('kids') !== 'Sí'; document.getElementById('fish-row').hidden = pick('veg') !== 'Sí'; }
   form.addEventListener('change', function () { syncAtt(); syncComp(); });
   syncAtt(); syncComp();
 
@@ -862,7 +862,10 @@ window.BODA={code:'',guests:{'bey':'Bey','miguelorto':'Miguelorto','carli':'Carl
     if (!name) faltan.push('tu nombre');
     if (!attending() && !document.getElementById('f-no').checked) faltan.push('si vienes o no');
     if (attending()) {
-      if (!window.__par) {
+      if (window.__par) {
+        if (!pick('comp')) faltan.push('si venís los dos');
+        else if (pick('comp') === 'Solo uno' && !document.getElementById('f-companions').value.trim()) faltan.push('quién de los dos viene');
+      } else {
         if (!pick('comp')) faltan.push('si vienes con acompañante');
         else if (pick('comp') === 'Sí' && !document.getElementById('f-companions').value.trim()) faltan.push('el nombre del acompañante');
       }
@@ -885,7 +888,8 @@ window.BODA={code:'',guests:{'bey':'Bey','miguelorto':'Miguelorto','carli':'Carl
       lines.push('Asistencia: Sí');
       var comp = pick('comp') === 'Sí';
       var cn = document.getElementById('f-companions').value.trim();
-      if (!window.__par) lines.push('Acompañante: ' + (comp ? (cn || 'Sí') : 'No'));
+      if (window.__par) lines.push(pick('comp') === 'Solo uno' ? 'Solo viene: ' + (cn || '—') : 'Vienen los dos');
+      else lines.push('Acompañante: ' + (comp ? (cn || 'Sí') : 'No'));
       var kids = pick('kids') === 'Sí';
       var kn = document.getElementById('f-kids-n').value.trim(), ka = document.getElementById('f-kids-age').value.trim();
       lines.push('Peques: ' + (kids ? (kn + (ka ? ' · edad: ' + ka : '')) : 'No'));
@@ -910,7 +914,7 @@ window.BODA={code:'',guests:{'bey':'Bey','miguelorto':'Miguelorto','carli':'Carl
     var yes = attending();
     var payload = {
       nombre: name, asistencia: yes ? 'Sí' : 'No',
-      acompanante: yes ? (window.__par ? 'Pareja' : pick('comp') === 'Sí' ? (document.getElementById('f-companions').value.trim() || 'Sí') : 'No') : '',
+      acompanante: yes ? (window.__par ? (pick('comp') === 'Solo uno' ? 'Solo viene: ' + (document.getElementById('f-companions').value.trim() || '—') : 'Pareja (los dos)') : pick('comp') === 'Sí' ? (document.getElementById('f-companions').value.trim() || 'Sí') : 'No') : '',
       peques_n: yes && pick('kids') === 'Sí' ? document.getElementById('f-kids-n').value.trim() : (yes ? '0' : ''),
       peques_edad: yes && pick('kids') === 'Sí' ? document.getElementById('f-kids-age').value.trim() : '',
       alergias: yes ? (document.getElementById('f-diet').value.trim() || 'ninguna') : '',
@@ -987,7 +991,11 @@ if(y>last+6&&y>80)b.classList.add('hide');else if(y<last-6||y<=80)b.classList.re
     for(var g in (B.guests||{})){ if(nk(g)===k){ n=B.guests[g]; break; } }
     if(n){ var f=document.getElementById('for'); f.textContent=n; if(n.length>18) f.style.fontSize='calc(var(--ew) * .056)'; else if(n.length>11) f.style.fontSize='calc(var(--ew) * .07)'; f.hidden=false;
       var inp=document.getElementById('f-name'); if(inp&&!inp.value) inp.value=n;
-      if(n.indexOf('&')>-1){ window.__par=true; var cf=document.getElementById('comp-fs'); if(cf) cf.style.display='none'; } }
+      if(n.indexOf('&')>-1){ window.__par=true; var cf=document.getElementById('comp-fs'); if(cf){
+        cf.querySelector('legend').textContent='¿Venís los dos?';
+        var ls=cf.querySelectorAll('.choice label'); ls[0].lastChild.textContent='Sí, los dos'; ls[0].firstElementChild.value='Los dos';
+        ls[1].lastChild.textContent='Solo viene uno de los dos'; ls[1].firstElementChild.value='Solo uno';
+        var ci=document.getElementById('f-companions'); ci.placeholder='¿Quién de los dos viene?'; ci.setAttribute('aria-label','Quién de los dos viene'); } } }
   }catch(e){} })();
   // Código de acceso
   if(locked){
